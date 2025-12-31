@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>The Perplexity - Action Platformer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div class="ui">
+        <div class="stats">
+            <span id="health">🧠 100</span>
+            <span id="knowledge">⭐ 0</span>
+            <span id="level">📚 1</span>
+            <span id="wave">🌊 1</span>
+        </div>
+        <div class="abilities">
+            <span id="jump">↕️ Double Jump</span>
+            <span id="dash">⚡ Dash</span>
+            <span id="query">🔍 Query Shot</span>
+            <span id="shield">🛡️ Shield</span>
+        </div>
+    </div>
+    <div class="controls">
+        <div class="joystick" id="leftJoystick">
+            <div class="knob" id="leftKnob"></div>
+        </div>
+        <button class="action-btn jump-btn" id="jumpBtn">↕️</button>
+        <button class="action-btn dash-btn" id="dashBtn">⚡</button>
+        <button class="action-btn shoot-btn" id="shootBtn">🔍</button>
+        <button class="action-btn shield-btn" id="shieldBtn">🛡️</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

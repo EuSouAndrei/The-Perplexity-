@@ -1,0 +1,155 @@
+/* style.css - The Perplexity - Neon AI Theme Mobile-First */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: manipulation;
+}
+
+body {
+    background: linear-gradient(180deg, #0d1117 0%, #21262d 50%, #161b22 100%);
+    color: #58a6ff;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    touch-action: none;
+}
+
+.ui {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    text-shadow: 0 0 12px #58a6ff;
+    margin-bottom: 8px;
+}
+
+.abilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    opacity: 0.9;
+    text-shadow: 0 0 8px #58a6ff;
+}
+
+.controls {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    z-index: 100;
+    pointer-events: all;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.joystick {
+    width: 90px;
+    height: 90px;
+    background: rgba(88, 166, 255, 0.15);
+    border: 3px solid #58a6ff;
+    border-radius: 50%;
+    position: relative;
+    touch-action: none;
+    box-shadow: 0 0 25px rgba(88, 166, 255, 0.4);
+}
+
+.knob {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(45deg, #58a6ff, #1f6feb);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #58a6ff;
+    transition: all 0.12s ease;
+}
+
+.action-btn {
+    width: 75px;
+    height: 75px;
+    border: 3px solid #58a6ff;
+    border-radius: 50%;
+    background: rgba(88, 166, 255, 0.2);
+    color: #58a6ff;
+    font-size: 26px;
+    font-weight: bold;
+    touch-action: manipulation;
+    box-shadow: 0 0 25px rgba(88, 166, 255, 0.5);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+}
+
+.action-btn:active {
+    background: rgba(88, 166, 255, 0.5);
+    transform: scale(0.92);
+    box-shadow: 0 0 40px rgba(88, 166, 255, 0.9);
+}
+
+.jump-btn { 
+    background: linear-gradient(45deg, rgba(34, 197, 94, 0.3), rgba(88, 166, 255, 0.3));
+    border-color: #22c55e;
+}
+.dash-btn { 
+    background: linear-gradient(45deg, rgba(245, 158, 11, 0.3), rgba(251, 191, 36, 0.3));
+    border-color: #f59e0b;
+}
+.shoot-btn { 
+    background: linear-gradient(45deg, rgba(236, 72, 153, 0.3), rgba(88, 166, 255, 0.3));
+    border-color: #ec4899;
+}
+.shield-btn { 
+    background: linear-gradient(45deg, rgba(139, 92, 246, 0.3), rgba(168, 85, 247, 0.3));
+    border-color: #8b5cf6;
+}
+
+.glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { box-shadow: 0 0 20px rgba(88, 166, 255, 0.5); }
+    100% { box-shadow: 0 0 40px rgba(88, 166, 255, 0.9); }
+}
+
+.shake {
+    animation: shake 0.6s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+@media (max-width: 480px) {
+    .joystick { width: 80px; height: 80px; }
+    .knob { width: 28px; height: 28px; }
+    .action-btn { width: 65px; height: 65px; font-size: 22px; }
+    .stats { font-size: 18px; }
+}
